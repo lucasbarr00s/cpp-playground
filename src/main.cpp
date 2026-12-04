@@ -3,6 +3,7 @@
 #include <typeinfo>
 
 #include "inspector/VariableInfo.cpp"
+#include "inspector/HexViewer.h"
 
 #define GET_NAME(x) #x
 
@@ -13,7 +14,9 @@ int main() {
 
     VariableInfo vinfo(GET_NAME(valor), typeid(valor).name(), &valor, sizeof(valor));
 
-    vinfo.display();
+    HexViewer hv(valor);
+
+    hv.conversao_para_bytes();
 
     return 0;
 }
